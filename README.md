@@ -70,6 +70,14 @@ Actions runs them on every push and deploys `main` to GitHub Pages
 
 ## Releasing
 
+The Pages workflow ships the latest [futurama_nx release](https://github.com/marmota94/futurama_nx/releases):
+it downloads that release's `futurama_nx.nro` and runs `tools/make_release.py` on it before testing and
+deploying. A new port release is picked up within the hour (an hourly check redeploys only when the version
+changed), or at once when futurama_nx sends a `futurama_nx-release` `repository_dispatch` event. The
+`release/` folder in this repository is only the copy used for local development.
+
+To update the local copy by hand:
+
 1. Build the port (`build/nx/futurama_nx.nro` in a futurama_nx checkout next to this one).
 2. `python tools/make_release.py [--port ../futurama_nx] [--version x.y.z]` copies the `.nro` to `release/`
    and writes its size, SHA-256 and the port version into `release/manifest.json`.

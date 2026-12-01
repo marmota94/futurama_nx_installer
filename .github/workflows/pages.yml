@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Sent by futurama_nx when it publishes a release (needs a token with access to this repo there).
+  repository_dispatch:
+    types: [futurama_nx-release]
+  # Fallback: pick up a new futurama_nx release within the hour. Deploys only when the version changed.
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -13,8 +19,38 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  PORT_REPO: marmota94/futurama_nx
+  SITE_MANIFEST: https://marmota94.github.io/futurama_nx_installer/release/manifest.json
+
 jobs:
+  latest:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.latest.outputs.tag }}
+      version: ${{ steps.latest.outputs.version }}
+      run: ${{ steps.latest.outputs.run }}
+    steps:
+      - name: Find the latest futurama_nx release
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo "$PORT_REPO" --json tagName -q .tagName)
+          version=${tag#v}
+          deployed=$(curl -fsSL "$SITE_MANIFEST" | jq -r .version || echo none)
+          echo "latest $tag, deployed $deployed"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = schedule ] && [ "$version" = "$deployed" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: latest
+    if: needs.latest.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,8 +60,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check the release against its manifest
-        run: python tools/make_release.py --check
+      - name: Put the latest futurama_nx release into release/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ needs.latest.outputs.tag }}" --repo "$PORT_REPO" -p futurama_nx.nro -D "$RUNNER_TEMP/nro"
+          python tools/make_release.py --nro "$RUNNER_TEMP/nro/futurama_nx.nro" --version "${{ needs.latest.outputs.version }}"
       - name: XDVDFS and ZIP tests (synthetic, including a 4 GiB ZIP64 archive)
         run: |
           sudo apt-get install -y unzip
@@ -38,11 +78,20 @@ jobs:
           python test/browser.py --browser firefox
 
   build:
-    needs: test
+    needs: [latest, test]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Put the latest futurama_nx release into release/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ needs.latest.outputs.tag }}" --repo "$PORT_REPO" -p futurama_nx.nro -D "$RUNNER_TEMP/nro"
+          python tools/make_release.py --nro "$RUNNER_TEMP/nro/futurama_nx.nro" --version "${{ needs.latest.outputs.version }}"
       - name: Assemble the site
         run: |
           mkdir -p _site/release
