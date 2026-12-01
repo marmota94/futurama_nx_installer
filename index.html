@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>futurama_nx web installer</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="" width="64" height="64">
+    <div>
+      <h1>futurama_nx web installer</h1>
+      <p class="sub">Turns your own copy of <b>Futurama</b> (Xbox, 2003) into an SD card package for the Nintendo Switch homebrew port. <span id="version" class="badge">version …</span></p>
+    </div>
+  </header>
+
+  <main>
+    <p class="privacy">Everything happens in this browser. Your game files are not uploaded anywhere.</p>
+    <div id="support" class="notice error" hidden></div>
+
+    <section>
+      <h2><span class="n">1</span>Choose your game</h2>
+      <p>An Xbox disc image (<code>.iso</code>: a full Redump image or a trimmed XISO), or the folder you extracted the disc to (the one that holds <code>default.xbe</code>).</p>
+      <div class="buttons">
+        <label class="button">Choose the disc image<input id="pick-image" type="file" accept=".iso,.xiso"></label>
+        <label class="button" id="folder-button">Choose an extracted folder<input id="pick-folder" type="file" webkitdirectory></label>
+      </div>
+      <p class="hint" id="folder-hint">Firefox for Android cannot open folders: use a disc image there, or a desktop browser.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span>Check</h2>
+      <div id="check" class="notice">Choose your game first.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span>Create the package</h2>
+      <p>The ZIP (about 1.9 GB for the PAL disc) is written straight to your downloads while it is created.</p>
+      <button id="create" type="button" disabled>Create futurama_nx.zip</button>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <p id="status" class="status"></p>
+      <pre id="log" class="log" hidden></pre>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span>Copy it to the Switch</h2>
+      <ol>
+        <li>Extract <code>futurama_nx.zip</code> to the root of the SD card. Merge it with the <code>switch/</code> folder already there. You get <code>sdmc:/switch/futurama_nx/futurama_nx.nro</code>, <code>game/</code> and <code>saves/</code>.</li>
+        <li>Start futurama_nx from the Homebrew Menu (or sphaira) <b>with title takeover</b>: hold <kbd>R</kbd> while you start a game, then pick futurama_nx. Do not start it from the Album: the port needs the full memory.</li>
+        <li>Optional: make a Home-screen icon with sphaira. Enable forwarder installs in sphaira's settings, select futurama_nx in its Homebrew list, open the options (<kbd>X</kbd>) and choose “Install Forwarder”. A forwarder always starts with the full memory.</li>
+      </ol>
+      <p><b>Updating:</b> replace only <code>switch/futurama_nx/futurama_nx.nro</code> with the new release. The <code>game/</code> and <code>saves/</code> folders stay as they are.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>futurama_nx is built on <a href="https://github.com/hiburn8/futurama-the-game-the-recomp">hiburn8/futurama-the-game-the-recomp</a>, a C++ decompilation of the Xbox game (CC0). Port: <a href="https://github.com/marmota94/futurama_nx">marmota94/futurama_nx</a>. This page is modelled on <a href="https://github.com/ChanseyIsTheBest/pokersmash-nx-installer">pokersmash-nx-installer</a>.</p>
+    <p>Futurama and the Futurama game belong to their owners. This site contains no file from the game: you need your own copy.</p>
+  </footer>
+</body>
+</html>

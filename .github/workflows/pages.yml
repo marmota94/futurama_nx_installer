@@ -1,0 +1,68 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the release against its manifest
+        run: python tools/make_release.py --check
+      - name: XDVDFS and ZIP tests (synthetic, including a 4 GiB ZIP64 archive)
+        run: |
+          sudo apt-get install -y unzip
+          node --test test/xdvdfs.test.mjs test/zip.test.mjs
+      - name: Browser tests (synthetic disc, Chromium and Firefox)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium firefox
+          python test/browser.py --browser chromium
+          python test/browser.py --browser firefox
+
+  build:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/release
+          cp -r index.html app.js worker.js sw.js style.css icon.png lib LICENSE _site/
+          cp release/manifest.json release/futurama_nx.nro _site/release/
+          touch _site/.nojekyll
+          find _site -type f | sort
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

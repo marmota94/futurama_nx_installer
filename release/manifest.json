@@ -1,0 +1,301 @@
+{
+  "version": "1.0.0",
+  "nro": {
+    "name": "futurama_nx.nro",
+    "size": 4132549,
+    "sha256": "d69d4fb41ab077a07507df5bb329da0906b873a881ac1adaadd306227c50ee65"
+  },
+  "builds": [
+    {
+      "edition": "Futurama, PAL (Europe)",
+      "xbe_sha256": "66cacc40b2de779c01447338afef0dbf13265f775ab7153855afefa9164db477",
+      "files": [
+        {
+          "path": "FutPAL00.img",
+          "size": 603480112,
+          "sha256": "d965aabe19ca0a0bbb01fb7ba280e66ec9851ff2323b0b1145d25c3f4ae2eba9"
+        },
+        {
+          "path": "FutPAL01.img",
+          "size": 32596776,
+          "sha256": "9b1f25e54b267f6f0840df0dfe811e96a2f147bdd2a4d4fb7f554e57835a862d"
+        },
+        {
+          "path": "FutPAL02.img",
+          "size": 287900703,
+          "sha256": "ddcbb6382e0eff744838aec6a0568f2515b2f184d86fefea55d0bf607f682a11"
+        },
+        {
+          "path": "FutPAL03.img",
+          "size": 155787088,
+          "sha256": "79e8f43aea33ecf7f4ca486a4af34fa62396b3e8da25553fc850401bd35c5b83"
+        },
+        {
+          "path": "FutPAL04.img",
+          "size": 65127064,
+          "sha256": "2991b713119f9a61dc60c125e99275c56a76d43634c2e70acca724ccbf224666"
+        },
+        {
+          "path": "SaveGameIcons/extras_saveimage.xbx",
+          "size": 4096,
+          "sha256": "5d4c8ed0a0184cc9123833ba4360e386f4876fd72f7f5dd24f6c92f70031d7c3"
+        },
+        {
+          "path": "SaveGameIcons/options_saveimage.xbx",
+          "size": 4096,
+          "sha256": "275ae487932a776907b153933da06a41b3fa48087671868a5c680ffe4431fa4a"
+        },
+        {
+          "path": "SaveGameIcons/saveimage.xbx",
+          "size": 4096,
+          "sha256": "3462644b410e9f0941bb603d2a9d46a019b701191f214acc60d9134ea57bd44e"
+        },
+        {
+          "path": "SysPAL.img",
+          "size": 7742704,
+          "sha256": "ad853ab1cb60474f5d5b31089b1a3dfecd9ac73fda82ae7246a94c1488b3fe4c"
+        },
+        {
+          "path": "default.xbe",
+          "size": 2973696,
+          "sha256": "66cacc40b2de779c01447338afef0dbf13265f775ab7153855afefa9164db477"
+        },
+        {
+          "path": "video/1-1-00-PAL.xmv",
+          "size": 2519040,
+          "sha256": "ccd4ba86e1e0006641062c8c214cfef3e7e245d4c29e06cf6a738fa025972d51"
+        },
+        {
+          "path": "video/1-1-01-PAL.xmv",
+          "size": 55431168,
+          "sha256": "8590daa1fb5ccc318de1344ab3b3bf44a15903205118484939d91a7e7de96e35"
+        },
+        {
+          "path": "video/1-1-02-PAL.xmv",
+          "size": 31354880,
+          "sha256": "f292d616210db565b734b4c61f2d45f3d0fd033f6eb4349cd8567b7cae8bc5bc"
+        },
+        {
+          "path": "video/1-1-03-PAL.xmv",
+          "size": 19795968,
+          "sha256": "f205d688b92385ea346b4e8e768aa590bfd85b5239402b4b72a7a8058b322bda"
+        },
+        {
+          "path": "video/1-2-01-PAL.xmv",
+          "size": 1671168,
+          "sha256": "e25815cdee17913bb752de6dfd3e4f6175bf371ba382c67c8799c3f78c7b2d7e"
+        },
+        {
+          "path": "video/1-2-02-PAL.xmv",
+          "size": 2363392,
+          "sha256": "f85d7fe0d0da50df28375e19ac43ff209d81c13df03e5c3b4a65970840655abc"
+        },
+        {
+          "path": "video/1-2-03-PAL.xmv",
+          "size": 3506176,
+          "sha256": "ff8ecfa5c2fae7033f51a27ce297f53482e8b8e828ffad79fe689bae17751ac4"
+        },
+        {
+          "path": "video/1-2-04-PAL.xmv",
+          "size": 2199552,
+          "sha256": "0fd9072b09f4bf2486bf51d66dc3bbe84af9c779203a803e649ce8f419d2bb3b"
+        },
+        {
+          "path": "video/1-2-05-PAL.xmv",
+          "size": 3674112,
+          "sha256": "074f3bf275e4d4d8d70b3ed55a9c7b0914c889bd624bf21a1e1b89e097d86c5f"
+        },
+        {
+          "path": "video/2-1-01-PAL.xmv",
+          "size": 109465600,
+          "sha256": "2c918a09509d07b6e9e9b64062c421cd1c8b624542684a804f77bbcff32dc483"
+        },
+        {
+          "path": "video/2-1-02-PAL.xmv",
+          "size": 1810432,
+          "sha256": "dc10d7013bde56fb7fcb3f9f2c7b196e2069f2624d1d2a2cb04027b9ebcf0d20"
+        },
+        {
+          "path": "video/2-1-03-PAL.xmv",
+          "size": 1077248,
+          "sha256": "46d3c8fcedfa22d5a569367a1f0dd3306345e3e3a8d474ad3484300598c5cf7a"
+        },
+        {
+          "path": "video/2-2-01-PAL.xmv",
+          "size": 2555904,
+          "sha256": "f206aac3b3aa5b23e1782868d2d69954b9d2b69bd6e4cc6b5f38b7c717f7c3fa"
+        },
+        {
+          "path": "video/2-3-01-PAL.xmv",
+          "size": 3182592,
+          "sha256": "428daf3bb724a8617cf6821725e03f23d0448f6477fd9eabceb05e7809bc3b49"
+        },
+        {
+          "path": "video/2-3-02-PAL.xmv",
+          "size": 4878336,
+          "sha256": "c75ea8578a377fa56921bb90afbddbe7785dbe6dfca4c6de300878e4852d90bb"
+        },
+        {
+          "path": "video/2-3-03-PAL.xmv",
+          "size": 4747264,
+          "sha256": "260bceacc2498711d284b2c718cb616cf8a32d1edadd57bf2298f3ab54f0e6e3"
+        },
+        {
+          "path": "video/3-1-01-PAL.xmv",
+          "size": 88801280,
+          "sha256": "fb577cd70601054b56950635f9947e387a41b4d3c79528f26ecca0b437e6fa17"
+        },
+        {
+          "path": "video/3-2-01-PAL.xmv",
+          "size": 1261568,
+          "sha256": "1a935cf4fda1373f0e342dc68622dc03a36247c955aad95bc25cb867ba498dd6"
+        },
+        {
+          "path": "video/3-2-02-PAL.xmv",
+          "size": 1703936,
+          "sha256": "f095ce49f28d458d526685fa6d74503019b8faa67f917dd3b3a3ffbf1fa9dc4e"
+        },
+        {
+          "path": "video/3-2-03-PAL.xmv",
+          "size": 1548288,
+          "sha256": "9896f781dd2590c2450afb25c6eee5e32ebc179bfda8c7c542455040aa136e95"
+        },
+        {
+          "path": "video/3-4-01-PAL.xmv",
+          "size": 1921024,
+          "sha256": "5a982672b28ce9437d646a1695dc3d9a06fe92b27d325bd45d2109836554a2eb"
+        },
+        {
+          "path": "video/3-4-02-PAL.xmv",
+          "size": 1564672,
+          "sha256": "4d279897f851d121a62b5fd51047916e9804e317be713ce7edad6a1419a0d4a1"
+        },
+        {
+          "path": "video/3-4-03-PAL.xmv",
+          "size": 10260480,
+          "sha256": "cf55e69241457a60aa152f3b8b9c4f4ff1d5278681238b0054b9f6983bd2066a"
+        },
+        {
+          "path": "video/3-4-04-PAL.xmv",
+          "size": 3670016,
+          "sha256": "c35b2013fb6cb9a8d140192eb23e0adb2333558aef74688bd2af176039f3fa36"
+        },
+        {
+          "path": "video/3-4-05-PAL.xmv",
+          "size": 2449408,
+          "sha256": "1736becaca3e23315fec3cc65bdfadb6d02f62f0ee75ffc69bef5699c54f6bab"
+        },
+        {
+          "path": "video/3-5-01-PAL.xmv",
+          "size": 3489792,
+          "sha256": "c3b92723c0fc23b511fae48c160e3f477978c16658e577fce9ee077a15d4d60b"
+        },
+        {
+          "path": "video/3-6-01-PAL.xmv",
+          "size": 13901824,
+          "sha256": "7b463b96280421c631b5c81d1cdda7790af3bc0675179e5747d49a38aae41961"
+        },
+        {
+          "path": "video/3-6-02-PAL.xmv",
+          "size": 28442624,
+          "sha256": "9ab59d00bc491febd12dd92eba32c136d1174c74fa6ba16867c84882df421d6d"
+        },
+        {
+          "path": "video/4-1-01-PAL.xmv",
+          "size": 86720512,
+          "sha256": "a17246d0c9c3edaa63c9dcf4fdbf8bea41135c659ba5b2dd8e128084074df1b6"
+        },
+        {
+          "path": "video/4-1-02-PAL.xmv",
+          "size": 20791296,
+          "sha256": "7103002fc8cd0f583f0310dd2a56d6bdb041556d927e7cbc38a781860c954345"
+        },
+        {
+          "path": "video/4-2-01-PAL.xmv",
+          "size": 1855488,
+          "sha256": "97f3409caeb3dfeb8c6d4bd1c28e19b47f816c804224290c4901607c6aa3496f"
+        },
+        {
+          "path": "video/5-1-01-PAL.xmv",
+          "size": 40804352,
+          "sha256": "3b9b4eeeadcac7cc07d09db93c17cba499c1fca80bd39fac4f0eafbfb8b678e3"
+        },
+        {
+          "path": "video/5-2-01-PAL.xmv",
+          "size": 4165632,
+          "sha256": "4fa77cbef44621b53f415b07f4099301d9304bffc8861ce6aebd44d125c397a8"
+        },
+        {
+          "path": "video/5-2-02-PAL.xmv",
+          "size": 3276800,
+          "sha256": "fe4d5352631e6699840dfcc13c64128c6359ea3752dd27c61a962b457b472914"
+        },
+        {
+          "path": "video/5-3-01-PAL.xmv",
+          "size": 44797952,
+          "sha256": "3a25e9606196d7bb6e4215fd0301b2df9b05e240eb6482115ae6d782f29a73a7"
+        },
+        {
+          "path": "video/Attract-PAL.xmv",
+          "size": 13254656,
+          "sha256": "bffa81a5ad583f5892d31f41a65f9d6732d4e3125cb414bd30e4eccf2d02c946"
+        },
+        {
+          "path": "video/Credits-PAL.xmv",
+          "size": 40034304,
+          "sha256": "e8b93626043b72cbd847466ca939675634e0960a619053f09c79d2174c6b2312"
+        },
+        {
+          "path": "video/DVDTrailerEnglish-PAL.xmv",
+          "size": 9580544,
+          "sha256": "79d111f76311db079a36eddd02e2c7f86a285fa3126cd52fcc0173b4d6defaa8"
+        },
+        {
+          "path": "video/DVDTrailerFrench-PAL.xmv",
+          "size": 9625600,
+          "sha256": "4d834fb3128b44adfa7e8ab88e0f2216b732bfa5cd899d76d240ade1a2efb14d"
+        },
+        {
+          "path": "video/DVDTrailerGerman-PAL.xmv",
+          "size": 10690560,
+          "sha256": "8e5d0624429a7ef1b500942c92db59955e5cf3c26fc5f4e2c0f0bd0b425958c6"
+        },
+        {
+          "path": "video/DVDTrailerItalian-PAL.xmv",
+          "size": 9580544,
+          "sha256": "79d111f76311db079a36eddd02e2c7f86a285fa3126cd52fcc0173b4d6defaa8"
+        },
+        {
+          "path": "video/DVDTrailerSpanish-PAL.xmv",
+          "size": 9490432,
+          "sha256": "55c8a586dc8d535c8caf98d09a87f8fe3763675c3c2f4bd97ce4b125bded8577"
+        },
+        {
+          "path": "video/Intro-PAL.xmv",
+          "size": 2519040,
+          "sha256": "ccd4ba86e1e0006641062c8c214cfef3e7e245d4c29e06cf6a738fa025972d51"
+        },
+        {
+          "path": "video/SCI-PAL.xmv",
+          "size": 2007040,
+          "sha256": "a18e9bd21582832a6e403013b2cf3c1d05b6eaeb5cb7dbfbcd2dd2eb354896d5"
+        },
+        {
+          "path": "video/fox-PAL.xmv",
+          "size": 2600960,
+          "sha256": "8d83da8c5d54200a9642f429002fa19655a69dfbf2ebb65fcc7e8dc4075f4360"
+        },
+        {
+          "path": "video/temple_open-PAL.xmv",
+          "size": 2469888,
+          "sha256": "16783e5a7b53695aea8414230cdd3068634dee353d17d89bf59f0558ed9fdf82"
+        },
+        {
+          "path": "video/uds-PAL.xmv",
+          "size": 528384,
+          "sha256": "480eddb61e899a1687b73378d1400e771f4fa9868d6f7369e448d4766fa5b9e9"
+        }
+      ]
+    }
+  ]
+}

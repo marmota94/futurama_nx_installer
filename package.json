@@ -1,0 +1,12 @@
+{
+  "name": "futurama-nx-installer",
+  "private": true,
+  "type": "module",
+  "description": "Static web page that turns your own copy of Futurama (Xbox) into an SD card package for futurama_nx. No runtime dependencies.",
+  "scripts": {
+    "test": "node --test test/xdvdfs.test.mjs test/zip.test.mjs",
+    "test:browser": "python test/browser.py",
+    "serve": "python serve.py 8193 ."
+  },
+  "license": "MIT"
+}

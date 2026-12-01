@@ -1,0 +1,19 @@
+# Never commit game data, disc images or generated packages.
+*.iso
+*.xiso
+*.xbe
+*.img
+*.xmv
+*.xbx
+*.zip
+game/
+gamefolder/
+test-output/
+
+_site/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
